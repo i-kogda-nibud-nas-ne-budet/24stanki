@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Московская область и соседи</title>
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    #map { width: 100%; height: 100vh; }
+    .legend {
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com"></script>
+<script>
+  const map = L.map("map").setView([55.75, 37.62], 7);
+
+  L.tileLayer("https://{s}about:sanitized{z}/{x}/{y}{r}.png", {
+    attribution: "&copy; OpenStreetMap &copy; CARTO"
+  }).addTo(map);
+
+  // Регионы для выделения (названия соответствуют свойствам в GeoJSON)
+  const CENTER_REGION = "Московская область";
+  const NEIGHBORS = new Set([
+    "Москва",
+    "Тверская область",
+    "Ярославская область",
+    "Владимирская область",
+    "Рязанская область",
+    "Тульская область",
+    "Калужская область",
+    "Смоленская область"
+  ]);
+
+  // Ссылка на открытый GeoJSON регионов России из репозитория timurkanaz/Russia_geojson_OSM
+  const GEOJSON_URL =
+    "https://githubusercontent.com";
+
+  function getRegionName(feature) {
+    const p = feature.properties || {};
+    return p.region || p.name || p.NAME_1 || "";
+  }
+
+  function getStyle(feature) {
+    const name = getRegionName(feature);
+    if (name === CENTER_REGION) {
+      return {
+        fillColor: "#2563eb",
+        fillOpacity: 0.45,
+        color: "#1d4ed8",
+        weight: 2
+      };
+    }
+    return {
+      fillColor: "#f59e0b",
+      fillOpacity: 0.35,
+      color: "#d97706",
+      weight: 1.5
+    };
+  }
+
+  fetch(GEOJSON_URL)
+    .then((res) => res.json())
+    .then((data) => {
+      // Оставляем только МО и 8 граничащих субъектов
+      const filtered = {
+        ...data,
+        features: data.features.filter((f) => {
+          const name = getRegionName(f);
+          return name === CENTER_REGION || NEIGHBORS.has(name);
+        })
+      };
+
+      const layer = L.geoJSON(filtered, {
+        style: getStyle,
+        onEachFeature: (feature, regionLayer) => {
+          const name = getRegionName(feature);
+          const role = name === CENTER_REGION ? "Центральный регион" : "Соседний регион";
+
+          regionLayer.bindPopup(`<strong>${name}</strong><br>${role}`);
+
+          regionLayer.on({
+            mouseover: (e) => {
+              e.target.setStyle({ fillOpacity: 0.7, weight: 3 });
+              e.target.bringToFront();
+            },
+            mouseout: (e) => {
+              layer.resetStyle(e.target);
+            },
+            click: (e) => {
+              map.fitBounds(e.target.getBounds(), { padding: [30, 30] });
+            }
+          });
+        }
+      }).addTo(map);
+
+      map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+    })
+    .catch((err) => console.error("Ошибка загрузки GeoJSON:", err));
+
+  // Легенда
+  const legend = L.control({ position: "bottomright" });
+  legend.onAdd = () => {
+    const div = L.DomUtil.create("div", "legend");
+    div.innerHTML = `
+      <div><span class="dot" style="background:#2563eb;"></span>Московская область</div>
+      <div><span class="dot" style="background:#f59e0b;"></span>Соседние регионы (8)</div>
+    `;
+    return div;
+  };
+  legend.addTo(map);
+</script>
+</body>
+</html>
