@@ -83,19 +83,84 @@ function createSVGIcon(name, size) {
   return el;
 }
 
-// Replace emojis in service-icon, trust-icon, blog-card-image, icon, step-number containers
+var SERVICE_RULES = [
+  [/гильотин/, 'scissors'],
+  [/листогиб/, 'ruler'],
+  [/профилегиб/, 'ruler'],
+  [/вальц/, 'gear'],
+  [/арматурогиб/, 'bolt'],
+  [/ручн/, 'tools'],
+  [/трубогиб/, 'wrench'],
+  [/лент|пил/, 'saw'],
+  [/диагностик/, 'search'],
+  [/наладк|обслуживан/, 'gear'],
+  [/выезд/, 'truck'],
+  [/гидропресс/, 'wrench']
+];
+
+var TRUST_RULES = [
+  [/выезд|день|\bмо\b|час/, 'truck'],
+  [/диагност|точн/, 'search'],
+  [/срок/, 'clock'],
+  [/опыт|лет|станков/, 'factory']
+];
+
+function pickIcon(rules, text, fallback) {
+  for (var i = 0; i < rules.length; i++) {
+    if (rules[i][0].test(text)) return rules[i][1];
+  }
+  return fallback;
+}
+
+function serviceIconName(el) {
+  var card = el.closest('.service-card') || el.parentElement;
+  var title = card ? card.querySelector('h3, h4, .service-title') : null;
+  var text = ((title && title.textContent) || (card && card.textContent) || '').toLowerCase();
+  return pickIcon(SERVICE_RULES, text, 'wrench');
+}
+
+function trustIconName(el) {
+  var parent = el.parentElement;
+  var text = ((parent && parent.textContent) || '').toLowerCase();
+  return pickIcon(TRUST_RULES, text, 'shield');
+}
+
+function contextIconName(el) {
+  if (el.closest('.phone-widget, .cta-call')) return 'phone';
+  if (el.closest('.whatsapp')) return 'chat';
+  if (el.closest('.telegram')) return 'telegram';
+  if (el.closest('.email-widget')) return 'email';
+  var widget = el.closest('.contact-widget');
+  if (widget) {
+    var link = widget.closest('a[href]') || widget.querySelector('a[href]');
+    var href = (link && link.getAttribute('href')) || '';
+    if (href.indexOf('tel:') === 0) return 'phone';
+    if (href.indexOf('wa.me') !== -1) return 'chat';
+    if (href.indexOf('t.me') !== -1) return 'telegram';
+    if (href.indexOf('mailto:') === 0) return 'email';
+    return 'chat';
+  }
+  return 'chat';
+}
+
+// Replace emojis (and empty containers left after emoji removal) with SVG icons
 function replaceEmojiIcons() {
   // Elements where emoji is the only content
   document.querySelectorAll('.service-icon, .trust-icon, .blog-card-image').forEach(function(el) {
+    if (el.querySelector('svg')) return;
     var text = el.textContent.trim();
-    var iconName = EMOJI_MAP[text];
+    var iconName = EMOJI_MAP[text] || (el.dataset.icon && ICONS[el.dataset.icon] ? el.dataset.icon : null);
+    if (!iconName && el.classList.contains('service-icon')) iconName = serviceIconName(el);
+    else if (!iconName && el.classList.contains('trust-icon')) iconName = trustIconName(el);
+    if (!iconName && el.classList.contains('blog-card-image')) return;
     if (iconName && ICONS[iconName]) {
       el.textContent = '';
       el.appendChild(createSVGIcon(iconName, 24));
     }
   });
-  // hero-badge: emoji at start, followed by text
+  // hero-badge: emoji at start, followed by text; otherwise lightning before text
   document.querySelectorAll('.hero-badge').forEach(function(el) {
+    if (el.querySelector('svg')) return;
     var text = el.textContent;
     for (var emoji in EMOJI_MAP) {
       if (text.indexOf(emoji) === 0) {
@@ -105,14 +170,21 @@ function replaceEmojiIcons() {
           el.appendChild(createSVGIcon(iconName, 16));
           el.appendChild(document.createTextNode(' ' + text.substring(emoji.length).trim()));
         }
-        break;
+        return;
       }
     }
+    var name = el.dataset.icon && ICONS[el.dataset.icon] ? el.dataset.icon : 'lightning';
+    var label = text.trim();
+    el.textContent = '';
+    el.appendChild(createSVGIcon(name, 16));
+    if (label) el.appendChild(document.createTextNode(' ' + label));
   });
   // Icon spans (smaller)
   document.querySelectorAll('.icon').forEach(function(el) {
+    if (el.querySelector('svg')) return;
     var text = el.textContent.trim();
-    var iconName = EMOJI_MAP[text];
+    var iconName = EMOJI_MAP[text] || (el.dataset.icon && ICONS[el.dataset.icon] ? el.dataset.icon : null);
+    if (!iconName) iconName = contextIconName(el);
     if (iconName && ICONS[iconName]) {
       el.textContent = '';
       el.appendChild(createSVGIcon(iconName, 18));

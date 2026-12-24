@@ -7,6 +7,19 @@
    :where(html.js) .reveal/.stagger скрывают контент только когда JS реально работает */
 document.documentElement.classList.add('js');
 
+/* === METRICA CONTACT GOALS ===
+   Делегированный обработчик: одна цель на клик, без preventDefault — переход работает */
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href]');
+  if (!link || typeof window.ym !== 'function') return;
+  const href = link.getAttribute('href') || '';
+  let goal = null;
+  if (href.startsWith('tel:')) goal = 'tel_click';
+  else if (href.includes('wa.me') || href.includes('whatsapp')) goal = 'wa_click';
+  else if (href.includes('t.me') || href.includes('telegram.me')) goal = 'tg_click';
+  if (goal) window.ym(104014471, 'reachGoal', goal);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
 
   /* === SCROLL REVEAL (Intersection Observer) === */
@@ -138,6 +151,40 @@ document.addEventListener('DOMContentLoaded', () => {
         soundBtn.textContent = '🔇 Включить звук';
       }
     });
+  }
+
+  /* === ICON FALLBACK: страницы без icons.js === */
+  const iconNodes = document.querySelectorAll('.service-icon, .trust-icon, .icon, .hero-badge');
+  const hasEmptyIcons = Array.prototype.some.call(iconNodes, el => !el.querySelector('svg'));
+  if (hasEmptyIcons && typeof replaceEmojiIcons !== 'function') {
+    const iconScript = document.createElement('script');
+    iconScript.src = 'icons.js';
+    iconScript.onload = () => {
+      if (typeof replaceEmojiIcons === 'function') replaceEmojiIcons();
+    };
+    document.body.appendChild(iconScript);
+  }
+
+  /* === STICKY CTA BAR === */
+  const stickyCta = document.querySelector('.sticky-cta-bar');
+  if (stickyCta) {
+    let ctaTicking = false;
+    let lastCtaY = window.scrollY;
+    const updateStickyCta = () => {
+      ctaTicking = false;
+      const y = window.scrollY;
+      const goingDown = y > lastCtaY;
+      lastCtaY = y;
+      if (y > 400 && goingDown) stickyCta.classList.add('is-visible');
+      else if (y <= 400) stickyCta.classList.remove('is-visible');
+    };
+    window.addEventListener('scroll', () => {
+      if (!ctaTicking) {
+        ctaTicking = true;
+        requestAnimationFrame(updateStickyCta);
+      }
+    }, { passive: true });
+    updateStickyCta();
   }
 
   /* === LAZY LOAD IMAGES === */
