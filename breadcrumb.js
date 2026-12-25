@@ -36,7 +36,18 @@ document.addEventListener('DOMContentLoaded', function() {
         'blog-remont-profilgebiv.html': 'Ремонт профилегибов',
         'blog-remont-valtsev.html': 'Ремонт вальцевых станков',
         'blog-remont-cpu-stoiki.html': 'Ремонт ЧПУ стойки',
-        'blog-remont-listogiba.html': 'Признаки поломки листогиба'
+        'blog-remont-listogiba.html': 'Признаки поломки листогиба',
+        'remont-armaturogiba.html': 'Ремонт арматурогибов',
+        'remont-ruchnogo-trubogiba.html': 'Ремонт ручных трубогибов',
+        'blog-avariynyy-remont-oborudovaniya.html': 'Аварийный ремонт оборудования',
+        'blog-kak-opredelit-chto-listogibu-nuzhen-remont.html': 'Признаки неисправности листогиба',
+        'blog-kapitalnyi-remont-stankov.html': 'Капитальный ремонт станков',
+        'blog-obsluzhivanie-lentochnoy-pily-chek-list.html': 'Обслуживание ленточной пилы',
+        'blog-remont-chpu-stoyki-delem-instrukciya.html': 'Ошибки стойки Delem',
+        'blog-remont-gidravliki-stankov.html': 'Ремонт гидравлики станков',
+        'blog-remont-gilotiny-cena-realnie-primeri.html': 'Сколько стоит ремонт гильотины',
+        'blog-tekhnicheskoe-obsluzhivanie-chpu.html': 'ТО ЧПУ станков',
+        'blog-zapchasti-dlya-listogibov-original-ili-analogi.html': 'Оригинал или аналог запчастей',
     };
 
     // Определяем родительские страницы
