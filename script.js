@@ -196,4 +196,140 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  /* === GEO MAP: КУДА ДОЕЗЖАЕМ ===
+     Строит SVG-карту из window.FOCUS_REGIONS (data/regions-focus.js).
+     Нет элемента/данных — карта пропускается, остаётся текстовый список .map-regions-fallback. */
+  function initGeoMap() {
+    const svg = document.querySelector('.geo-map-svg');
+    const data = window.FOCUS_REGIONS;
+    if (!svg || !data || !Array.isArray(data.features) || !data.features.length) return;
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const W = 520;
+    const H = 460;
+    const COS = Math.cos(55.7 * Math.PI / 180);
+    const PAD = 0.08;
+    const status = document.querySelector('.map-status');
+    const defaultStatus = status ? status.textContent : '';
+    const shortNames = {
+      'Москва': 'Москва',
+      'Московская область': 'МО',
+      'Тверская область': 'Тверь',
+      'Ярославская область': 'Ярославль',
+      'Владимирская область': 'Владимир',
+      'Рязанская область': 'Рязань',
+      'Тульская область': 'Тула',
+      'Калужская область': 'Калуга',
+      'Смоленская область': 'Смоленск'
+    };
+    // Подпись МО смещена от Москвы, чтобы не перекрывать её; точка внутри полигона МО.
+    const labelOverrides = { 'Московская область': [36.2, 55.6] };
+
+    let minLon = Infinity;
+    let maxLon = -Infinity;
+    let minLat = Infinity;
+    let maxLat = -Infinity;
+    data.features.forEach((f) => {
+      f.geometry.coordinates.forEach((ring) => {
+        ring.forEach(([lon, lat]) => {
+          if (lon < minLon) minLon = lon;
+          if (lon > maxLon) maxLon = lon;
+          if (lat < minLat) minLat = lat;
+          if (lat > maxLat) maxLat = lat;
+        });
+      });
+    });
+
+    const spanX = (maxLon - minLon) * COS;
+    const spanY = maxLat - minLat;
+    const scale = Math.min((W * (1 - 2 * PAD)) / spanX, (H * (1 - 2 * PAD)) / spanY);
+    const offsetX = (W - spanX * scale) / 2;
+    const offsetY = (H - spanY * scale) / 2;
+    const project = (lon, lat) => [
+      offsetX + (lon - minLon) * COS * scale,
+      offsetY + (maxLat - lat) * scale
+    ];
+    const make = (tag, attrs) => {
+      const el = document.createElementNS(NS, tag);
+      Object.keys(attrs).forEach((k) => el.setAttribute(k, attrs[k]));
+      return el;
+    };
+
+    // Соседи снизу, МО над ними, Москва — последней (полигон Москвы лежит внутри МО).
+    const rank = (f) => (f.properties.name === 'Москва' ? 2 : f.properties.role === 'center' ? 1 : 0);
+    const features = data.features.slice().sort((a, b) => rank(a) - rank(b));
+
+    const paths = [];
+    const labels = [];
+    features.forEach((f) => {
+      const p = f.properties;
+      const ring = f.geometry.coordinates[0];
+      const d = ring
+        .map(([lon, lat], i) => {
+          const [x, y] = project(lon, lat);
+          return (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+        })
+        .join(' ') + ' Z';
+      const path = make('path', {
+        d: d,
+        class: 'map-region',
+        'data-region': p.name,
+        'data-role': p.role,
+        tabindex: '0',
+        'aria-label': p.name + ' — ' + p.etaNote
+      });
+      svg.appendChild(path);
+      paths.push(path);
+
+      const [lx, ly] = project(...(labelOverrides[p.name] || p.labelPoint));
+      const label = make('text', {
+        x: lx.toFixed(1),
+        y: (ly + 3.5).toFixed(1),
+        class: 'map-label',
+        'data-label-for': p.name,
+        'aria-hidden': 'true'
+      });
+      label.textContent = shortNames[p.name] || p.name;
+      labels.push(label);
+    });
+    labels.forEach((label) => svg.appendChild(label));
+
+    const setStatus = (text, active) => {
+      if (!status) return;
+      status.textContent = text;
+      status.classList.toggle('is-active', !!active);
+    };
+    const reset = () => {
+      paths.forEach((p) => p.classList.remove('is-active'));
+      labels.forEach((l) => l.classList.remove('is-active'));
+      setStatus(defaultStatus, false);
+    };
+    const activate = (path) => {
+      const name = path.getAttribute('data-region');
+      const f = data.features.find((item) => item.properties.name === name);
+      if (!f) return;
+      reset();
+      path.classList.add('is-active');
+      labels.forEach((l) => {
+        if (l.getAttribute('data-label-for') === name) l.classList.add('is-active');
+      });
+      setStatus(f.properties.etaNote + ': ' + name, true);
+    };
+
+    paths.forEach((path) => {
+      path.addEventListener('mouseenter', () => activate(path));
+      path.addEventListener('mouseleave', reset);
+      path.addEventListener('focus', () => activate(path));
+      path.addEventListener('blur', reset);
+      path.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activate(path);
+      });
+    });
+    svg.addEventListener('click', reset);
+
+    document.documentElement.classList.add('geo-ready');
+  }
+  initGeoMap();
+
 });
