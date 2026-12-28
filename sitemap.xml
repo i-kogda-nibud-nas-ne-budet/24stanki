@@ -19,6 +19,12 @@
  <priority>0.8</priority>
  </url>
  <url>
+ <loc>https://24stanki.ru/blog-kak-proverit-davlenie-v-gidrosisteme.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
  <loc>https://24stanki.ru/blog-kapitalnyi-remont-pressa.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
@@ -38,6 +44,12 @@
  </url>
  <url>
  <loc>https://24stanki.ru/blog-listogib-ne-opuskaet-traversu.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
+ <loc>https://24stanki.ru/blog-nozhi-dlya-gilotiny.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
  <priority>0.8</priority>
@@ -127,6 +139,12 @@
  <priority>0.8</priority>
  </url>
  <url>
+ <loc>https://24stanki.ru/blog-zapchasti-dlya-gilotin.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
  <loc>https://24stanki.ru/blog-zapchasti-dlya-listogibov-original-ili-analogi.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
@@ -140,6 +158,12 @@
  </url>
  <url>
  <loc>https://24stanki.ru/blog.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
+ <loc>https://24stanki.ru/diagnostika-stankov.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
  <priority>0.8</priority>
@@ -188,6 +212,12 @@
  </url>
  <url>
  <loc>https://24stanki.ru/remont-listogibov.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
+ <loc>https://24stanki.ru/remont-pressov.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
  <priority>0.8</priority>

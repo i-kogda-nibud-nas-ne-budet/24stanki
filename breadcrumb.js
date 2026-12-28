@@ -52,6 +52,11 @@ document.addEventListener('DOMContentLoaded', function() {
         'blog-oshibka-e19-ermaksan.html': 'Ошибка E19 Ermaksan',
         'blog-listogib-ne-gnet-90.html': 'Листогиб не гнёт 90°',
         'blog-listogib-ne-opuskaet-traversu.html': 'Траверса листогиба',
+        'remont-pressov.html': 'Ремонт прессов и гидропрессов',
+        'diagnostika-stankov.html': 'Диагностика станков',
+        'blog-kak-proverit-davlenie-v-gidrosisteme.html': 'Как проверить давление в гидросистеме',
+        'blog-nozhi-dlya-gilotiny.html': 'Ножи для гильотины',
+        'blog-zapchasti-dlya-gilotin.html': 'Запчасти для гильотин',
     };
 
     // Определяем родительские страницы
