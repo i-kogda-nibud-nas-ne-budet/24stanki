@@ -67,6 +67,11 @@ document.addEventListener('DOMContentLoaded', function() {
         'blog-e2590-ne-opuskaet-traversu.html': 'Листогиб E2590: не опускается траверса',
         'blog-pnevmatika-i-elektrika-stanka.html': 'Пневматика и электрика станка',
         'blog-kak-vybrat-podryadchika.html': 'Как выбрать подрядчика',
+        'remont-stoek-delem.html': 'Ремонт стоек Delem',
+        'remont-listogibov-ermaksan.html': 'Ремонт листогибов Ermaksan',
+        'blog-tokarnye-frezernye-chpu-polomki.html': 'Токарные и фрезерные станки с ЧПУ',
+        'blog-kapitalnyi-remont-gilotiny.html': 'Капитальный ремонт гильотины',
+        'blog-gidravlicheskaya-ili-mehanicheskaya-gilotina.html': 'Гидравлическая или механическая гильотина',
     };
 
     // Определяем родительские страницы
