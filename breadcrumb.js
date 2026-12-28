@@ -72,6 +72,9 @@ document.addEventListener('DOMContentLoaded', function() {
         'blog-tokarnye-frezernye-chpu-polomki.html': 'Токарные и фрезерные станки с ЧПУ',
         'blog-kapitalnyi-remont-gilotiny.html': 'Капитальный ремонт гильотины',
         'blog-gidravlicheskaya-ili-mehanicheskaya-gilotina.html': 'Гидравлическая или механическая гильотина',
+        'blog-ruchnoy-gibochnyy-stanok-neispravnosti.html': 'Ручной гибочный станок: неисправности',
+        'blog-pilous-bekamak-polomki.html': 'Ленточнопильные Pilous и Bekamak',
+        'blog-listogiby-trumpf-amada-lvd-durma.html': 'Листогибы Trumpf, Amada, LVD, Durma',
     };
 
     // Определяем родительские страницы

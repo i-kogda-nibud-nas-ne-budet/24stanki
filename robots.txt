@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /seo-tools/
-Disallow: /images/
 Disallow: /output/
 Disallow: /preview.html
+Disallow: /docs/
+Disallow: /data/
 
 Sitemap: https://24stanki.ru/sitemap.xml
