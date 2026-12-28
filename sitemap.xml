@@ -97,12 +97,6 @@
  <priority>0.8</priority>
  </url>
  <url>
- <loc>https://24stanki.ru/blog-remont-listogiba.html</loc>
- <lastmod>2026-12-28</lastmod>
- <changefreq>monthly</changefreq>
- <priority>0.8</priority>
- </url>
- <url>
  <loc>https://24stanki.ru/blog-remont-listogibov-chpu.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
@@ -175,6 +169,12 @@
  <priority>0.8</priority>
  </url>
  <url>
+ <loc>https://24stanki.ru/remont-gidravliki-stankov.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
  <loc>https://24stanki.ru/remont-gilotin.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
@@ -200,6 +200,12 @@
  </url>
  <url>
  <loc>https://24stanki.ru/remont-ruchnogo-trubogiba.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
+ <loc>https://24stanki.ru/remont-stankov-chpu.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
  <priority>0.8</priority>

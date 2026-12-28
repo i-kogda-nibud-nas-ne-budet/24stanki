@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
         'remont-valtsev.html': 'Ремонт вальцевых станков',
         'remont-trubogibov.html': 'Ремонт трубогибов',
         'remont-stankov-chpu.html': 'Ремонт станков ЧПУ',
+        'remont-gidravliki-stankov.html': 'Ремонт гидравлики станков',
         'sravnenie-listogibov-i-gilotin.html': 'Листогибы vs Гильотины',
         'sravnenie-trubogibov-i-profilgebiv.html': 'Трубогибы vs Профилегибы',
         'kakoj-stanok-vybrat-dlya-proizvodstva.html': 'Выбор станка',
