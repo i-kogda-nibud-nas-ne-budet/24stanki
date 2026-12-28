@@ -31,6 +31,18 @@
  <priority>0.8</priority>
  </url>
  <url>
+ <loc>https://24stanki.ru/blog-listogib-ne-gnet-90.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
+ <loc>https://24stanki.ru/blog-listogib-ne-opuskaet-traversu.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
  <loc>https://24stanki.ru/blog-obsluzhivanie-lentochnoy-pily-chek-list.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
@@ -38,6 +50,12 @@
  </url>
  <url>
  <loc>https://24stanki.ru/blog-obsluzhivanie-listogibov.html</loc>
+ <lastmod>2026-12-28</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
+ <url>
+ <loc>https://24stanki.ru/blog-oshibka-e19-ermaksan.html</loc>
  <lastmod>2026-12-28</lastmod>
  <changefreq>monthly</changefreq>
  <priority>0.8</priority>

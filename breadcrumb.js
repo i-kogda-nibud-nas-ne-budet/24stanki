@@ -48,6 +48,9 @@ document.addEventListener('DOMContentLoaded', function() {
         'blog-remont-gilotiny-cena-realnie-primeri.html': 'Сколько стоит ремонт гильотины',
         'blog-tekhnicheskoe-obsluzhivanie-chpu.html': 'ТО ЧПУ станков',
         'blog-zapchasti-dlya-listogibov-original-ili-analogi.html': 'Оригинал или аналог запчастей',
+        'blog-oshibka-e19-ermaksan.html': 'Ошибка E19 Ermaksan',
+        'blog-listogib-ne-gnet-90.html': 'Листогиб не гнёт 90°',
+        'blog-listogib-ne-opuskaet-traversu.html': 'Траверса листогиба',
     };
 
     // Определяем родительские страницы
