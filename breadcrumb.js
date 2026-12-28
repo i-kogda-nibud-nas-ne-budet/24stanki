@@ -57,6 +57,11 @@ document.addEventListener('DOMContentLoaded', function() {
         'blog-kak-proverit-davlenie-v-gidrosisteme.html': 'Как проверить давление в гидросистеме',
         'blog-nozhi-dlya-gilotiny.html': 'Ножи для гильотины',
         'blog-zapchasti-dlya-gilotin.html': 'Запчасти для гильотин',
+        'tekhnicheskoe-obsluzhivanie-stankov.html': 'Техническое обслуживание станков',
+        'naladka-i-pnr-stankov.html': 'Наладка и ПНР станков',
+        'blog-priznaki-iznosa-gidravliki.html': 'Признаки износа гидравлики',
+        'blog-sled-ot-giba-na-listogibe.html': 'След от гиба на листогибе',
+        'blog-oshibki-listogiba-kody.html': 'Ошибки листогиба: коды',
     };
 
     // Определяем родительские страницы

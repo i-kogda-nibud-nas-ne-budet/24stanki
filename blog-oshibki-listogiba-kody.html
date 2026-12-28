@@ -1,0 +1,504 @@
+﻿﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=104014471', 'ym');
+
+        ym(104014471, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/104014471" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибки листогиба: PE0008, W19, D0258, D0424 — разбор</title>
+    <meta name="description" content="Что означают коды ошибок листогиба PE0008, W19, D0258, D0424, 2531 и ошибка связи DM: что проверить в питании, плате и кабелях до вызова мастера.">
+    <meta name="keywords" content="листогиб ошибка pe0008, листогиб ошибка w19 вход/выход 24в, d0258 ошибка листогиб, листогиб amd 10031 ошибка d0424, ошибка связи dm листогибочный станок, что за ошибка 2531 в модуле 6035135 на листогибе amd10031">
+    <link rel="canonical" href="https://24stanki.ru/blog-oshibki-listogiba-kody.html">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://24stanki.ru/blog-oshibki-listogiba-kody.html">
+    <meta property="og:title" content="Ошибки листогиба: PE0008, W19, D0258, D0424 — разбор">
+    <meta property="og:description" content="Что означают коды ошибок листогиба PE0008, W19, D0258, D0424, 2531 и ошибка связи DM: что проверить в питании, плате и кабелях до вызова мастера.">
+    <meta property="og:image" content="https://24stanki.ru/images/telegram-preview.jpg">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ошибки листогиба: PE0008, W19, D0258, D0424 — разбор">
+    <meta name="twitter:description" content="Что означают коды ошибок листогиба PE0008, W19, D0258, D0424, 2531 и ошибка связи DM: что проверить в питании, плате и кабелях до вызова мастера.">
+    <meta name="twitter:image" content="https://24stanki.ru/images/telegram-preview.jpg">
+    <meta property="article:published_time" content="2027-01-23T09:00:00+03:00">
+    <meta property="article:modified_time" content="2027-01-23T09:00:00+03:00">
+    <meta property="article:author" content="ИП Горбунов М.А.">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://24stanki.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Блог",
+      "item": "https://24stanki.ru/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ошибки листогиба: коды PE0008, W19, D0258, D0424"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Ошибки листогиба: коды PE0008, W19, D0258, D0424",
+  "description": "Что означают коды ошибок листогиба PE0008, W19, D0258, D0424, 2531 и ошибка связи DM: что проверить в питании, плате и кабелях до вызова мастера.",
+  "image": [
+    "https://24stanki.ru/images/telegram-preview.jpg"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Максим Горбунов"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ИП Горбунов М.А.",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://24stanki.ru/favicon.ico"
+    }
+  },
+  "datePublished": "2027-01-23",
+  "dateModified": "2027-01-23",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://24stanki.ru/blog-oshibki-listogiba-kody.html"
+  },
+  "inLanguage": "ru-RU",
+  "articleSection": "Листогибы"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что значит ошибка W19 на листогибе?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В такой маркировке W19 встречается как сообщение по цепи 24 В — цепи управления с датчиками, концевиками, кнопками, реле и катушками клапанов. Точное значение смотрите в паспорте и руководстве вашей стойки: у разных производителей нумерация своя. Проверяют блок питания 24 В, предохранители, клеммы, жгуты в подвижной зоне, датчики и катушки."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как сбросить ошибку PE0008?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Сбросить сообщение кнопкой или перезапуском по инструкции можно, но если ошибка повторяется, причина не устранена: сначала проверяют вводное питание, предохранители, блок питания стойки и разъёмы платы. Многократный сброс без диагностики не помогает и может добить плату."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Почему появляется ошибка связи DM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ошибка связи DM означает потерю связи между стойкой или панелью и модулем либо приводом. Причины: обрыв или плохой контакт в кабеле связи, окисленный разъём, пропадание питания модуля, помехи, плохое заземление, повреждение экрана кабеля. Начинают с кабеля, разъёмов и питания модуля."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли работать с ошибкой D0424?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Коды группы приводов и осей означают, что управление приводом или обратная связь работают некорректно: возможны потеря позиционирования, удар траверсы, брак и травма. Станок останавливают и устраняют причину до возобновления работы."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">24<span>STANKI</span></a>
+        <div class="nav-links">
+            <div class="dropdown">
+                <a href="uslugi.html" class="dropbtn">Услуги ▾</a>
+                <div class="dropdown-content">
+                    <a href="remont-listogibov.html">Ремонт листогибов</a>
+                    <a href="remont-gilotin.html">Ремонт гильотин</a>
+                    <a href="remont-trubogibov.html">Ремонт трубогибов</a>
+                    <a href="remont-lentochnyh-pil.html">Ремонт ленточных пил</a>
+                    <a href="remont-profilgebiv.html">Ремонт профилегибов</a>
+                    <a href="remont-valtsev.html">Ремонт вальцев</a>
+                </div>
+            </div>
+            <a href="price.html">Цены</a>
+            <a href="portfolio.html">Портфолио</a>
+            <a href="blog.html">Блог</a>
+            <a href="tel:+79939089837" class="nav-cta">8 (993) 908-98-37</a>
+        </div>
+        <button class="hamburger" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+<div class="nav-mobile">
+    <a href="index.html">Главная</a>
+    <a href="uslugi.html">Услуги</a>
+    <a href="remont-listogibov.html" style="padding-left:2rem;font-size:0.9em">→ Ремонт листогибов</a>
+    <a href="remont-gilotin.html" style="padding-left:2rem;font-size:0.9em">→ Ремонт гильотин</a>
+    <a href="remont-trubogibov.html" style="padding-left:2rem;font-size:0.9em">→ Ремонт трубогибов</a>
+    <a href="remont-lentochnyh-pil.html" style="padding-left:2rem;font-size:0.9em">→ Ремонт ленточных пил</a>
+    <a href="remont-profilgebiv.html" style="padding-left:2rem;font-size:0.9em">→ Ремонт профилегибов</a>
+    <a href="remont-valtsev.html" style="padding-left:2rem;font-size:0.9em">→ Ремонт вальцев</a>
+    <a href="price.html">Цены</a>
+    <a href="portfolio.html">Портфолио</a>
+    <a href="blog.html">Блог</a>
+    <a href="tel:+79939089837" class="btn btn-primary">Позвонить</a>
+    <a href="https://wa.me/79939089837?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F" class="btn btn-outline">WhatsApp</a>
+</div>
+
+<!-- Хлебные крошки -->
+<nav class="breadcrumbs" aria-label="Навигация по сайту">
+    <a href="index.html">Главная</a> → <a href="blog.html">Блог</a> → <span>Ошибки листогиба: коды PE0008, W19, D0258, D0424</span>
+</nav>
+
+<main>
+        <!-- Hero блок -->
+        <div class="hero-text">
+            <h1>Ошибки листогиба: коды PE0008, W19, D0258, D0424</h1>
+            <p>PE0008, W19, D0258, D0424, 2531 и ошибка связи DM — с этими кодами листогиб останавливается чаще всего. Разбираем, как читать сообщение, что проверить в питании, цепях 24 В, плате управления и кабелях до приезда мастера и когда пора менять плату.</p>
+        </div>
+
+        <!-- Компактный раздел контактов -->
+        <div class="contact-cta">
+            <div class="cta-text">Нужна помощь специалиста? Звоните!</div>
+            <div class="contact-widgets">
+                <a href="tel:+79939089837" class="contact-widget phone">
+                    <span class="icon"></span>
+                    <span>8 (993) 908-98-37</span>
+                </a>
+                <a href="https://wa.me/79939089837?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F" class="contact-widget whatsapp">
+                    <span class="icon"></span>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://t.me/servis_stankov" class="contact-widget telegram">
+                    <span class="icon"></span>
+                    <span>Telegram</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Статья -->
+        <div class="container">
+            <div class="article-full">
+                <a href="blog.html" class="back-link">← Назад к блогу</a>
+
+                <div class="article-meta">
+                    <span>Опубликовано: 23.01.2027</span>
+                    <span>Обновлено: 23.01.2027</span>
+                    <span>Листогибы</span>
+                    <span>8 минут чтения</span>
+                </div>
+
+                <h2>Как читать код ошибки листогиба</h2>
+                <p>Код ошибки — это адрес проблемы, а не готовый диагноз. Одно и то же сочетание букв и цифр на разных стойках и платах может означать разное, поэтому расшифровку сверяют с паспортом и руководством конкретной стойки или модуля. На листогибах Durma, Ermaksan, Stalex и станках с маркировкой AMD 10031 (маркировка с шильдика) системы управления разные — уточняйте по паспорту.</p>
+                <p>Что зафиксировать до звонка мастеру:</p>
+                <ul>
+                    <li>код и текст сообщения полностью, лучше фото или скриншот;</li>
+                    <li>когда появляется ошибка: при включении, при референции, в цикле, под нагрузкой;</li>
+                    <li>на какой оси или узле остановился станок;</li>
+                    <li>что делали перед появлением: смена задания, скачок напряжения, влага, ремонт;</li>
+                    <li>модель стойки и плат, шильдик станка.</li>
+                </ul>
+                <p>Не сбрасывайте ошибку многократно «до победного»: повторяемость кода — главная улика. Коды стоек Delem (в том числе D0089) в этой статье не разбираются — им посвящён отдельный материал <a href="blog-remont-chpu-stoyki-delem-instrukciya.html">ошибки стойки Delem: инструкция по разбору</a>.</p>
+                <p>Формулировки в запросах бывают разными: «листогиб ошибка pe0008», «листогиб ошибка w19 вход/выход 24в», «d0258 ошибка листогиб», «листогиб amd 10031 ошибка d0424», «ошибка связи dm листогибочный станок». Это те же группы, что разобраны ниже: питание и плата, цепь 24 В, приводы и связь.</p>
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Код</th>
+                            <th>Группа</th>
+                            <th>Куда смотреть первым</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PE0008</td>
+                            <td>Питание, плата управления</td>
+                            <td>Вводное питание, предохранители, блок питания, плата, разъёмы</td>
+                        </tr>
+                        <tr>
+                            <td>W19</td>
+                            <td>Вход/выход 24 В</td>
+                            <td>Цепь 24 В, датчики и концевики, клеммы, жгуты, влага</td>
+                        </tr>
+                        <tr>
+                            <td>D0258</td>
+                            <td>Диагностика приводов</td>
+                            <td>Привод и ось, силовой кабель, обратная связь, механика</td>
+                        </tr>
+                        <tr>
+                            <td>D0424</td>
+                            <td>Диагностика приводов</td>
+                            <td>Питание драйвера, энкодер, кабели, заедание оси</td>
+                        </tr>
+                        <tr>
+                            <td>DM</td>
+                            <td>Связь между узлами</td>
+                            <td>Кабель связи, разъёмы, питание модуля, заземление</td>
+                        </tr>
+                        <tr>
+                            <td>2531 (модуль 6035135)</td>
+                            <td>Диагностика модуля</td>
+                            <td>Паспорт стойки и модуля, питание, кабель, связь</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Таблица — ориентир по группам, а не замена руководству: точное значение кода для вашей стойки смотрите в паспорте.</p>
+
+                <h2>PE0008: питание и плата управления</h2>
+                <p>Коды с буквами PE на листогибах обычно относятся к цепям питания и плате управления; точное значение смотрите в паспорте стойки. Типичные проявления: станок не выходит в готовность, ошибка появляется сразу после включения или после скачка напряжения, цикл срывается на старте.</p>
+                <p>Что проверить до приезда мастера:</p>
+                <ul>
+                    <li>вводное питание: напряжение по фазам и просадку при пуске;</li>
+                    <li>автоматы и предохранители цепей управления;</li>
+                    <li>выходные напряжения блока питания стойки;</li>
+                    <li>разъёмы и жгуты питания платы: нагар, окисление, ослабший контакт;</li>
+                    <li>следы перегрева на плате: потемнения, вздутые конденсаторы, запах;</li>
+                    <li>влагу и пыль в шкафу, состояние заземления.</li>
+                </ul>
+                <p>Чего делать нельзя: ставить предохранитель большего номинала, «перемыкать» защиту, лезть в плату под напряжением, менять блок питания на неподходящий по напряжениям. Если питание в норме, а PE0008 повторяется — проблема в плате управления или её цепях, нужна диагностика.</p>
+
+                <h2>W19: вход/выход 24 В</h2>
+                <p>Сообщение W19 в такой маркировке встречается как ошибка или предупреждение по цепи 24 В — цепи управления, куда входят датчики, концевики, кнопки, реле, катушки клапанов и панель оператора. Точную расшифровку уточняйте по паспорту вашей стойки: у разных производителей нумерация своя.</p>
+                <p>Типовые причины: просадка или пропадание 24 В на блоке питания, обрыв или короткое замыкание в жгуте, окисленные клеммы, влага в разъёме, перегиб кабеля в подвижной зоне у траверсы, неисправный датчик или катушка клапана. Многие ищут «где-то в станке», а находят переломанный провод в гофре у подвижной части.</p>
+                <p>Что проверить: 24 В на выходе блока питания и под нагрузкой; предохранители цепей 24 В; клеммники и разъёмы на окисление; жгуты в местах изгиба; датчики и концевики; катушки электромагнитов на замыкание. «Жучки» и перемычки в цепях защиты недопустимы.</p>
+
+                <h2>D0258 и D0424: диагностика приводов</h2>
+                <p>Коды D0258 и D0424 в такой маркировке относятся к группе диагностики приводов и осей: драйвер, двигатель, обратная связь, механика оси. У разных стоек и плат значения могут отличаться — сверяйтесь с руководством конкретной системы, а не с расшифровками из интернета.</p>
+                <p>Что проверить по обеим ошибкам:</p>
+                <ul>
+                    <li>питание драйвера и его предохранители;</li>
+                    <li>силовые кабели и кабели обратной связи (энкодер), их разъёмы;</li>
+                    <li>механику оси: заедание, люфт, состояние тормоза и направляющих;</li>
+                    <li>условия появления: при референции, при движении вниз, под нагрузкой;</li>
+                    <li>на какой именно оси возникла ошибка, если осей несколько.</li>
+                </ul>
+                <p>Если код появляется только под нагрузкой — вероятнее привод, кабель или механика, а не стойка. Если при референции — датчик, концевик или кабель обратной связи. Порядок действий схож с разбором ошибок сервопривода и оси Y в статьях <a href="blog-remont-cpu-stoiki.html">ошибки ЧПУ-стойки листогиба</a> и <a href="blog-remont-listogibov-chpu.html">листогиб с ЧПУ: ошибки</a>.</p>
+
+                <h2>Ошибка связи DM и 2531</h2>
+                <p>«Ошибка связи DM» на листогибочном станке — это потеря связи между стойкой (панелью) и модулем или приводом. Типовые причины: обрыв или плохой контакт в кабеле связи, окисленный разъём, пропадание питания модуля, помехи и плохое заземление, повреждение экрана кабеля. Проверяют кабель и разъёмы, питание модуля, заземление, и только потом подозревают электронику.</p>
+                <p>Запрос «что за ошибка 2531 в модуле 6035135 на листогибе amd10031» относится к станкам с маркировкой AMD 10031 — маркировка с шильдика, точное значение кода 2531 и модуля 6035135 смотрите в паспорте и руководстве вашей стойки и модуля: универсальной расшифровки для всех станков нет. Практически проверяют питание модуля, связь с ним, разъёмы и состояние соседних узлов. Выдёргивать модуль под напряжением нельзя — можно добить плату.</p>
+
+                <h2>Что проверить до приезда мастера</h2>
+                <ul>
+                    <li>сфотографировать код и шильдик станка, записать модель стойки;</li>
+                    <li>проверить вводное питание и автоматы без вскрытия шкафа под напряжением;</li>
+                    <li>осмотреть шкаф снаружи: влага, пыль, запах гари;</li>
+                    <li>проверить кабели и жгуты на перегибы и повреждения;</li>
+                    <li>записать, повторяется ли ошибка после сброса и при каких условиях.</li>
+                </ul>
+                <p>Безопасность: перед осмотром разъёмов и жгутов станок обесточивают; предохранители меняют только на тот же номинал; защиту не отключают; в силовой шкаф под напряжением не лезут. Если в шкафу пахнет гарью или видны следы перегрева — станок не включают.</p>
+
+                <h2>Когда ремонт, а когда замена платы</h2>
+                <p>Сначала исключают внешние причины: питание, предохранители, блок питания, кабели, разъёмы, датчики, катушки, влагу. Часто ошибка уходит после замены кабеля, разъёма или блока питания.</p>
+                <p>Ремонт платы имеет смысл, когда повреждены отдельные цепи или компоненты, а плата в целом исправна. Замена нужна, если выгорел участок платы, повреждение многослойное или ремонт нерентабелен. Запчасти ставим оригинал или согласованный аналог — это фиксируется в смете. Чтобы не менять плату зря, мастер сначала измеряет питания и цепи под нагрузкой.</p>
+                <div class="cta-box">
+                    <h3>Диагностика ошибок листогиба</h3>
+                    <p>Пришлите фото кода и шильдика станка в WhatsApp или Telegram — подскажем, что проверить до выезда. Диагностика от 10 000 ₽, засчитывается при заказе ремонта. Приём заявок 24/7, выезд ежедневно 6:00–22:00, в выходные — без наценки.</p>
+                    <div class="cta-buttons">
+                        <a href="tel:+79939089837" class="cta-button">Позвонить 8 (993) 908-98-37</a>
+                        <a href="https://wa.me/79939089837?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F" class="btn btn-outline" target="_blank" rel="noopener">WhatsApp</a>
+                        <a href="https://t.me/servis_stankov" class="btn btn-outline" target="_blank" rel="noopener">Telegram</a>
+                        <a href="https://max.ru/" class="btn btn-outline" target="_blank" rel="noopener">MAX</a>
+                    </div>
+                </div>
+
+                <h2>Стоимость и сроки</h2>
+                <p>Выездная диагностика — от 10 000 ₽, при заказе ремонта сумма засчитывается. Ориентиры по прайсу: ремонт ЧПУ-стойки — от 20 000 ₽, ремонт электрики и замена блоков питания — от 15 000 ₽. Точная смета — после замеров и дефектовки платы и цепей; запчасти ставим оригинал или согласованный аналог, позиция фиксируется в смете.</p>
+                <p>Выезд по Москве и МО — в течение 2 часов, ежедневно 6:00–22:00, в выходные без наценки, приём заявок 24/7. Работаем также в Тверской, Ярославской, Владимирской, Рязанской, Тульской, Калужской и Смоленской областях. Документы: договор, смета, акт, счёт; оплата наличными и по безналу, с НДС и без НДС. Опыт — 15 лет, 300+ станков. Услуга — на странице <a href="remont-listogibov.html">ремонт листогибов</a>, электроника и приводы — <a href="remont-stankov-chpu.html">ремонт станков с ЧПУ</a>.</p>
+                <h2>Частые вопросы</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Что значит ошибка W19 на листогибе?</summary>
+                        <div class="faq-answer"><p>В такой маркировке W19 встречается как сообщение по цепи 24 В — цепи управления с датчиками, концевиками, кнопками, реле и катушками клапанов. Точное значение смотрите в паспорте и руководстве вашей стойки: у разных производителей нумерация своя. Проверяют блок питания 24 В, предохранители, клеммы, жгуты в подвижной зоне, датчики и катушки.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Как сбросить ошибку PE0008?</summary>
+                        <div class="faq-answer"><p>Сбросить сообщение кнопкой или перезапуском по инструкции можно, но если ошибка повторяется, причина не устранена: сначала проверяют вводное питание, предохранители, блок питания стойки и разъёмы платы. Многократный сброс без диагностики не помогает и может добить плату.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Почему появляется ошибка связи DM?</summary>
+                        <div class="faq-answer"><p>Ошибка связи DM означает потерю связи между стойкой или панелью и модулем либо приводом. Причины: обрыв или плохой контакт в кабеле связи, окисленный разъём, пропадание питания модуля, помехи, плохое заземление, повреждение экрана кабеля. Начинают с кабеля, разъёмов и питания модуля.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Можно ли работать с ошибкой D0424?</summary>
+                        <div class="faq-answer"><p>Нет. Коды группы приводов и осей означают, что управление приводом или обратная связь работают некорректно: возможны потеря позиционирования, удар траверсы, брак и травма. Станок останавливают и устраняют причину до возобновления работы.</p></div>
+                    </details>
+                </div>
+                <div class="contact-info">
+                    <p><strong>Диагностика:</strong> от 10 000 ₽, засчитывается при заказе ремонта.</p>
+                    <p><strong>Выезд:</strong> ежедневно 6:00–22:00, в выходные — без наценки; по Москве и МО — в течение 2 часов, приём заявок 24/7.</p>
+                    <p><strong>Гео:</strong> Москва, Московская область и 7 соседних областей: Тверская, Ярославская, Владимирская, Рязанская, Тульская, Калужская, Смоленская.</p>
+                    <p><strong>Документы и оплата:</strong> договор, смета, акт, счёт; наличными или безналом, с НДС и без НДС.</p>
+                    <p><strong>Опыт:</strong> 15 лет практики, 300+ отремонтированных станков.</p>
+                    <p><strong>Телефон:</strong> 8 (993) 908-98-37 · <strong>Email:</strong> max.gorbunov.service@ya.ru</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция с контактами -->
+        <section class="contacts">
+            <div class="container">
+                <h2>Свяжитесь с нами</h2>
+                <div class="contact-row">
+                    <div class="phone-widget">
+                        <a href="tel:+79939089837">
+                            <span class="icon"></span>
+                            <span>8 (993) 908-98-37</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <a href="https://wa.me/79939089837?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F" class="whatsapp">
+                        <span class="icon"></span> Написать в WhatsApp
+                    </a>
+                    <a href="https://t.me/servis_stankov" class="telegram">
+                        <span class="icon"></span> Написать в Telegram
+                    </a>
+                    <a class="contact-chip" href="https://max.ru/" target="_blank" rel="noopener">MAX: +7 (993) 908-98-37</a>
+                </div>
+                <div class="contact-row">
+                    <div class="email-widget">
+                        <a href="mailto:max.gorbunov.service@ya.ru">
+                            <span class="icon"></span>
+                            <span>max.gorbunov.service@ya.ru</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="emergency-notice">
+                    <h3>Выезд за 2 часа</h3>
+                    <p>Приём заявок 24/7, выезд мастера ежедневно 6:00–22:00, в выходные — без наценки.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Читайте также -->
+        <section class="section">
+            <div class="container">
+                <h2>Читайте также</h2>
+                <div class="content">
+                    <ul>
+                        <li><a href="remont-listogibov.html">Ремонт листогибов и листогибочных прессов</a> — услуга и цены</li>
+                        <li><a href="remont-stankov-chpu.html">Ремонт станков с ЧПУ</a></li>
+                        <li><a href="blog-remont-listogibov-chpu.html">Листогиб с ЧПУ: ошибки Delem, Cybelec и сервопривода</a></li>
+                        <li><a href="blog-remont-chpu-stoyki-delem-instrukciya.html">Ошибки стойки Delem: инструкция по разбору</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo">24<span>STANKI</span></div>
+                <p>ИП Горбунов М.А. — ремонт металлообрабатывающего оборудования в Москве и Московской области. Приём заявок 24/7 · выезд 6:00–22:00.</p>
+            </div>
+            <div>
+                <h4>Услуги</h4>
+                <ul>
+                    <li><a href="remont-listogibov.html">Ремонт листогибов</a></li>
+                    <li><a href="remont-gilotin.html">Ремонт гильотин</a></li>
+                    <li><a href="remont-trubogibov.html">Ремонт трубогибов</a></li>
+                    <li><a href="remont-lentochnyh-pil.html">Ремонт ленточных пил</a></li>
+                    <li><a href="remont-profilgebiv.html">Ремонт профилегибов</a></li>
+                    <li><a href="remont-valtsev.html">Ремонт вальцев</a></li>
+                    <li><a href="remont-armaturogiba.html">Ремонт арматурогибов</a></li>
+                    <li><a href="remont-ruchnogo-trubogiba.html">Ремонт ручных трубогибов</a></li>
+                    <li><a href="remont-stankov-chpu.html">Ремонт станков с ЧПУ</a></li>
+                    <li><a href="remont-gidravliki-stankov.html">Ремонт гидравлики станков</a></li>
+                    <li><a href="remont-pressov.html">Ремонт прессов и гидропрессов</a></li>
+                    <li><a href="diagnostika-stankov.html">Диагностика станков</a></li>
+                    <li><a href="tekhnicheskoe-obsluzhivanie-stankov.html">Техническое обслуживание станков</a></li>
+                    <li><a href="naladka-i-pnr-stankov.html">Наладка и ПНР станков</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="price.html">Прайс-лист</a></li>
+                    <li><a href="portfolio.html">Портфолио</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="tel:+79939089837">8 (993) 908-98-37</a></li>
+                    <li><a href="https://wa.me/79939089837?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F">WhatsApp</a></li>
+                    <li><a href="https://t.me/servis_stankov">Telegram</a></li>
+                    <li><a href="mailto:max.gorbunov.service@ya.ru">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2027 ИП Горбунов М.А. Все права защищены.</span>
+            <span>ИП Горбунов М.А. · ИНН 21250437180 · ОГРНИП 325210000054757</span>
+            <a href="sitemap.xml">Карта сайта</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== CTA ===== -->
+<section class="section">
+    <div class="container">
+        <div class="cta-section">
+            <h2>Нужен ремонт оборудования?</h2>
+            <p>Приём заявок 24/7. Выезд за 2 часа по Москве и МО.</p>
+            <div class="cta-buttons">
+                <a href="tel:+79939089837" class="btn btn-primary">8 (993) 908-98-37</a>
+                <a href="https://wa.me/79939089837?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F" class="btn btn-outline">WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</section>
+    <script src="breadcrumb.js"></script>
+<script src="script.js"></script>
+
+    <!-- Sticky CTA bar for mobile -->
+    <div class="sticky-cta-bar">
+        <a href="tel:+79939089837" class="cta-call">Позвонить</a>
+        <a href="https://wa.me/79939089837?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F" class="cta-whatsapp">WhatsApp</a>
+        <a href="https://t.me/servis_stankov" class="cta-telegram">Telegram</a>
+    </div>
+<section class="related-services" style="max-width:800px;margin:2rem auto;padding:2rem;background:rgba(255,255,255,0.05);border-radius:15px;border:1px solid rgba(255,255,255,0.1);">
+    <h3 style="color:#ff6a1a;margin-bottom:1rem;">Наши услуги</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+        <a href="remont-listogibov.html" style="padding:0.5rem 1rem;background:rgba(255,106,26,0.1);border-radius:8px;color:#fff;text-decoration:none;font-size:0.9rem;">Ремонт листогибов</a>
+        <a href="remont-gilotin.html" style="padding:0.5rem 1rem;background:rgba(255,106,26,0.1);border-radius:8px;color:#fff;text-decoration:none;font-size:0.9rem;">Ремонт гильотин</a>
+        <a href="remont-trubogibov.html" style="padding:0.5rem 1rem;background:rgba(255,106,26,0.1);border-radius:8px;color:#fff;text-decoration:none;font-size:0.9rem;">Ремонт трубогибов</a>
+        <a href="remont-lentochnyh-pil.html" style="padding:0.5rem 1rem;background:rgba(255,106,26,0.1);border-radius:8px;color:#fff;text-decoration:none;font-size:0.9rem;">Ремонт ленточных пил</a>
+        <a href="remont-gidravliki-stankov.html" style="padding:0.5rem 1rem;background:rgba(255,106,26,0.1);border-radius:8px;color:#fff;text-decoration:none;font-size:0.9rem;">Ремонт гидравлики станков</a>
+        <a href="price.html" style="padding:0.5rem 1rem;background:rgba(227,158,8,0.15);border-radius:8px;color:#e39e08;text-decoration:none;font-size:0.9rem;">Прайс-лист</a>
+    </div>
+</section>
+</body>
+</html>
