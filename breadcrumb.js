@@ -62,6 +62,11 @@ document.addEventListener('DOMContentLoaded', function() {
         'blog-priznaki-iznosa-gidravliki.html': 'Признаки износа гидравлики',
         'blog-sled-ot-giba-na-listogibe.html': 'След от гиба на листогибе',
         'blog-oshibki-listogiba-kody.html': 'Ошибки листогиба: коды',
+        'remont-tokarnyh-stankov.html': 'Ремонт токарных станков',
+        'remont-frezernyh-stankov.html': 'Ремонт фрезерных станков',
+        'blog-e2590-ne-opuskaet-traversu.html': 'Листогиб E2590: не опускается траверса',
+        'blog-pnevmatika-i-elektrika-stanka.html': 'Пневматика и электрика станка',
+        'blog-kak-vybrat-podryadchika.html': 'Как выбрать подрядчика',
     };
 
     // Определяем родительские страницы
